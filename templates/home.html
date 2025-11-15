@@ -1,0 +1,16 @@
+{%extends 'base.html'%}
+
+{%load static %}
+
+
+
+{%block page_content%}
+	<section class="feature">
+		<div class="feature-content">
+			<h1>Todo</h1>
+			<p>Todo helps you more focus, either work or play.</p>	
+			<a class="btn btn-primary cta" href="{% url "account_signup" %}">Get Started</a>
+		</div>
+		<img src="{%static 'images/feature.jpg'%}" alt="" class="feature-image">
+	</section>
+{%endblock page_content%}

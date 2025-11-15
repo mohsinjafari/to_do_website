@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load widget_tweaks %}
+
+{% block page_content %}
+<div class = "center">
+    <form method = "post" class = "card" enctype = "multipart/form-data">
+        {% csrf_token %}
+        {% if user.profile %}
+            <img src="{{ user.profile.avatar.url }}" alt="{{user.username}}" class = "avatar" accept = ".jpg,.jpeg,.png">
+        {% endif %}
+
+        <h2 class = "text-center">{{user.username|title}}</h2>
+
+        <label for="{{form.username.label_for_id}}">User Name</label>
+        {{form.username|add_class:"form-control"}}
+
+        <label for="{{form.name.label_for_id}}">Name</label>
+        {{form.name|add_class:"form-control"}}
+
+        <label for="{{form.last_name.label_for_id}}">Last Name</label>
+        {{form.last_name|add_class:"form-control"}}
+
+        <label for="{{form.email.label_for_id}}">Email</label>
+        {{form.email|add_class:"form-control"}}
+
+        {{form.avatar|add_class:"form-control"}}
+
+        <button type = "submit" class = "btn btn-primary full-width">Update Profile</button>
+    </form>
+</div>
+{% endblock page_content %}

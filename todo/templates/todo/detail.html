@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block page_content %}
+<article>
+    <header>
+        <h2>{{task.title}}</h2>
+        <span class = "badge {% if task.is_completed %}badge-completed {% else %}badge-pending{% endif %}">
+        {% if task.is_completed %}Completed {% else %}Pending{% endif %}
+        </span>
+    </header>
+    <p>{{ task.description }}</p>
+</article>
+{% endblock page_content %}
+
+{% if task.is_completed %}badge-completed {% else %}badge-pending{% endif %}
+

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+{% block page_content %}
+
+<div class = "center">
+    <h2>My Todo List</h2>
+    {% if tasks %}
+    <ul class="tasks">
+        {% for task in tasks  %}
+            <li><a href="{% url "task_detail" task.id %}" class = "{% if task.is_completed %}completed{% endif %}" >{{task.title}}</a>
+                <div class ="task-controls">
+                    <a href="{% url "delete_task" task.id %}"><i class = "bi bi-trash"></i></a>
+                    <a href="{% url "edit_task" task.id %}"><i class = "bi bi-pencil-square"></i></a>
+
+                </div>
+            </li>
+
+        {% endfor %}
+    </ul>
+    {% else %}
+        <p>you have no pending tasks!</p>
+    </ul>
+    {% endif %}
+
+</div>
+{% endblock page_content %}
+
+{% if task.is_completed %}completed{% endif %}

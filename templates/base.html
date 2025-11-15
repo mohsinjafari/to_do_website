@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My todo</title>
+    <link rel="stylesheet" href="{% static "css/style.css" %}">
+    <link rel="stylesheet" href="{% static "bootstrap-icons/bootstrap-icons.css" %}">
+
+</head>
+<body>
+    {% include "includes/header.html" %}
+    <main>
+        {% if messages %}
+            {% for message in messages %}
+                <div class = "alert alert-{{message.tags}}">
+                    {{message}}
+                </div>
+            {% endfor %}
+        {% endif %}
+        <div class = "container">
+            {% block page_content %}{% endblock page_content %}
+        </div>
+    </main>
+    {% include "includes/footer.html" %}  
+
+</body>
+</html>
